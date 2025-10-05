@@ -12,6 +12,7 @@ $(document).on("keydown", function () {
 
 var level = 0;
 function nextSequence() {
+    userClickedPattern = [];
     randomChosenColour = Math.floor(Math.random() * 4);
     gamePattern.push(buttonColours[randomChosenColour]);
     playAnimation("#" + buttonColours[randomChosenColour]);
@@ -54,5 +55,14 @@ function checkAnswer(currentLevel) {
         setTimeout(function () {
             $("body").removeClass("game-over");
         }, 200);
+
+        restart()
+
     }
+}
+
+function restart() {
+    gamePattern = [];
+    level = 0;
+    firstTime = true;
 }
